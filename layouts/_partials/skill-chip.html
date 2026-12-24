@@ -1,0 +1,7 @@
+{{- /* One skill as a chip. Context: the skill name. Links to the matching tag
+       page (e.g. "Node.js" → /tags/node.js/) when one exists.
+       The ", " separator is hidden on screen and shown in print, so the CV PDF
+       keeps a plain comma-separated list (what the original layout and ATS expect). */ -}}
+{{- $name := strings.TrimSpace . -}}
+{{- $tag := site.GetPage (printf "/tags/%s" (urlize (lower $name))) -}}
+<li>{{ with $tag }}<a href="{{ .RelPermalink }}" title="Posts and projects tagged {{ .LinkTitle }}">{{ end }}{{ $name }}{{ with $tag }}</a>{{ end }}<span class="sep">, </span></li>

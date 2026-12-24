@@ -1,0 +1,12 @@
+{{- /*
+  On the CV, "### Role | Date" becomes the role with a right-aligned date,
+  matching the original LaTeX layout. The date stays inside the heading as
+  real text, so ATS parsers read "Role Date" on one line.
+  Elsewhere headings render normally, with an anchor id.
+*/ -}}
+{{- $parts := split .Text " | " -}}
+{{- if and (eq .Level 3) (eq .Page.Layout "cv") (gt (len $parts) 1) -}}
+<h{{ .Level }} id="{{ .Anchor }}">{{ index $parts 0 | safeHTML }} <span class="date">{{ delimit (after 1 $parts) " | " | safeHTML }}</span></h{{ .Level }}>
+{{- else -}}
+<h{{ .Level }} id="{{ .Anchor }}">{{ .Text }}</h{{ .Level }}>
+{{- end -}}

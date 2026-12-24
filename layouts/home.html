@@ -1,0 +1,27 @@
+{{ define "main" }}
+<section class="intro">
+  <h1 class="page-title">{{ site.Title }}</h1>
+  {{ .Content }}
+  <p class="links">
+    {{ with site.GetPage "/cv" }}<a href="{{ .RelPermalink }}">CV</a>{{ end }}
+    <a href="{{ "cv.pdf" | relURL }}">CV (PDF)</a>
+    <a href="{{ site.Params.github }}">GitHub</a>
+  </p>
+</section>
+
+{{ partial "skills.html" . }}
+
+{{ with site.GetPage "/posts" }}{{ with .RegularPages }}
+<section>
+  <h2>Recent posts</h2>
+  {{ partial "post-list.html" (first 5 .) }}
+</section>
+{{ end }}{{ end }}
+
+{{ with site.GetPage "/projects" }}{{ with .RegularPages }}
+<section>
+  <h2>Projects</h2>
+  {{ partial "post-list.html" (first 5 .) }}
+</section>
+{{ end }}{{ end }}
+{{ end }}

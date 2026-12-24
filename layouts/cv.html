@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{- /*
+  The CV's Tools lines are plain comma-separated text in content/cv.md (so the
+  Markdown and DOCX stay simple). Here they're turned into the same skill chips
+  as the home page. Two forms are handled:
+    #### Tools            (job entries)
+    AWS, Python, ...
+  and
+    **Tools:** Hugo, ...  (project entries)
+  Items are split on commas, keeping a parenthesised group together, e.g.
+  "AWS (ECS Fargate, ECR)" stays one chip.
+*/ -}}
+{{- $html := string .Content -}}
+{{- $item := `[^,(]+(?:\([^)]*\))?` -}}
+
+{{- range findRESubmatch `(<h4 id="tools[^"]*">Tools</h4>\s*)<p>([^<]*)</p>` $html -}}
+  {{- $chips := partial "cv-tool-list.html" (findRE $item (index . 2)) -}}
+  {{- $html = replace $html (index . 0) (print (index . 1) $chips) -}}
+{{- end -}}
+
+{{- range findRESubmatch `<p><strong>Tools:</strong>\s*([^<]*)</p>` $html -}}
+  {{- $chips := partial "cv-tool-list.html" (findRE $item (index . 1)) -}}
+  {{- $html = replace $html (index . 0) (print `<div class="cv-tools-inline"><strong>Tools:</strong> ` $chips `</div>`) -}}
+{{- end -}}
+
+<p class="cv-downloads">
+  Download: <a href="{{ "cv.pdf" | relURL }}">PDF</a> · <a href="{{ "cv.docx" | relURL }}">Word</a>
+</p>
+<article class="cv">
+  <header class="cv-header">
+    <h1>{{ .Params.name }}</h1>
+    <p class="role">{{ .Params.role }}</p>
+    <p class="location">{{ .Params.location }}</p>
+  </header>
+  {{ $html | safeHTML }}
+</article>
+{{ end }}

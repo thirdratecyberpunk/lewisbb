@@ -1,0 +1,97 @@
+/* The CV page. Recreates the developercv LaTeX class: on screen at a readable
+   size, and in print as the original 8pt Raleway A4 layout (used for cv.pdf).
+   Everything is sized in em so the whole CV scales from .cv's font-size. */
+
+@page {
+  size: A4;
+  margin: 1.5cm 2cm;
+}
+
+.cv { font-size: 0.95rem; line-height: 1.35; }
+.cv p { margin: 0 0 0.4em; }
+.cv a { text-decoration: none; }
+.cv a:hover { text-decoration: underline; }
+
+.cv-downloads { font-size: 0.875rem; color: var(--muted); margin: 0 0 1.5rem; }
+
+/* Header: \HUGE bold name, \Large role and location */
+.cv-header { margin-bottom: 1.2em; }
+.cv-header h1 {
+  font-size: 3.1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0 0 0.15em;
+  line-height: 1.1;
+}
+.cv-header p { font-size: 1.44em; margin: 0; }
+
+/* \cvsect: white uppercase bold text in a black box */
+.cv h2,
+.site-main .cv h2 {
+  display: table;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.15em 0.3em;
+  margin: 1.25em 0 0.35em;
+  line-height: 1.2;
+}
+
+/* \entry: bold role, date right-aligned, company on its own line */
+.cv h3 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 1em;
+  font-size: 1em;
+  font-weight: 700;
+  margin: 0.8em 0 0;
+  break-after: avoid;
+}
+.cv h3 .date { font-size: 0.9em; white-space: nowrap; }
+.cv h3 + p { margin-bottom: 0.2em; }   /* company line */
+
+/* \subentry: bold label */
+.cv h4 {
+  font-size: 1em;
+  font-weight: 700;
+  margin: 0.4em 0 0.25em;
+  break-after: avoid;
+}
+
+/* enumitem nosep, leftmargin=* */
+.cv ul { margin: 0 0 0.4em; padding-left: 1.1em; }
+.cv li { margin: 0; }
+
+/* Hobbies / References side-by-side minipages */
+.cv .columns { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2em; }
+.cv .column { flex: 0 1 40%; min-width: 14em; }
+
+.cv li, .cv h3, .cv h4 { break-inside: avoid; }
+
+/* Tools lines: the home page's skill chips, scaled to the CV */
+.cv .skill-list { list-style: none; margin: 0 0 0.4em; padding: 0; gap: 0.3em; }
+.cv .skill-list li { font-size: 0.9em; margin: 0; }
+.cv .cv-tools-inline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3em 0.5em; margin: 0.1em 0 0.4em; }
+.cv .cv-tools-inline .skill-list { margin: 0; }
+
+/* Print = the PDF. Only the CV itself, at the original size. */
+@media print {
+  .sidebar, .site-footer, .cv-downloads { display: none; }
+  .site { display: block; }
+  .site-content { min-height: 0; }
+  .site-main { max-width: none; padding: 0; }
+  .cv { font-size: 8pt; line-height: 1.25; }
+
+  /* Tools back to plain "A, B, C" text, as in the original LaTeX CV */
+  .cv .skill-list { display: inline; margin: 0; }
+  .cv .skill-list li { display: inline; border: 0; padding: 0; font-size: 1em; line-height: inherit; }
+  .cv .skill-list a { display: inline; margin: 0; padding: 0; background: none; color: inherit; }
+  .cv .skill-list .sep { display: inline; }
+  .cv .skill-list li:last-child .sep { display: none; }
+  .cv .cv-tools-inline { display: block; margin: 0 0 0.4em; }
+  .cv h4 + .skill-list { display: block; margin-bottom: 0.4em; }
+}

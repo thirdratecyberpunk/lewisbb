@@ -1,0 +1,30 @@
+{{ define "main" }}
+<article class="prose">
+  <header>
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{ if not .Date.IsZero }}
+    <p class="meta">
+      {{ with .Params.period }}{{ . }}{{ else }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ end }}
+      {{ if not .Params.skills }}{{ with .GetTerms "tags" }} · {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}{{ end }}{{ end }}
+    </p>
+    {{ end }}
+    {{ if or .Params.repo .Params.link }}
+    <p class="project-links">
+      {{ with .Params.repo }}<a href="{{ . }}">Source code</a>{{ end }}
+      {{ with .Params.link }}<a href="{{ . }}">Live site</a>{{ end }}
+    </p>
+    {{ end }}
+    {{ with .Params.skills }}
+    <div class="page-skills">
+      <span class="page-skills-label">Skills</span>
+      <ul class="skill-list">
+        {{- range . }}
+        {{ partial "skill-chip.html" . }}
+        {{- end }}
+      </ul>
+    </div>
+    {{ end }}
+  </header>
+  {{ .Content }}
+</article>
+{{ end }}
