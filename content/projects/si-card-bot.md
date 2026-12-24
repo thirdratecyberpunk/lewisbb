@@ -3,7 +3,8 @@ title: "SI_Card_Bot"
 date: 2023-06-01
 period: "Jun 2023 – Present"
 description: "A Discord bot for Spirit Island utilities, used in several Discord servers. I contributed to it, then forked it and became its primary maintainer."
-tags: [discord, javascript, typescript, docker]
+tags: [discord, javascript, typescript, node.js, express.js, docker, github, aws]
+skills: ["Node.js", "Express.js", "JavaScript", "TypeScript", "Docker", "CI/CD", "GitHub", "AWS"]
 repo: "https://github.com/thirdratecyberpunk/SI_Card_Bot"
 draft: false
 ---

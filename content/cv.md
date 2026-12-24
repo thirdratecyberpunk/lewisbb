@@ -10,7 +10,7 @@ email: lewisblackburn123@hotmail.co.uk
 github: github.com/thirdratecyberpunk
 ---
 
-Full-stack developer with over 5 years of industry experience. Focused on backend systems, observability, and modernising legacy applications. Experienced with multiple languages and SQL/NoSQL databases.
+Full-stack and DevOps engineer with 6+ years' experience modernising legacy applications. Builds containerised, cloud-native platforms on AWS with automated CI/CD pipelines, secure release processes and modern JavaScript/TypeScript, PHP, React and Vue stacks.
 
 ## Contact Details
 
@@ -24,20 +24,21 @@ Full-stack developer with over 5 years of industry experience. Focused on backen
 
 #### Overview
 
-Orbital Gas designs, manufactures and maintains gas metering, telemetry and control systems for biomethane sites. The company employs over 150 staff, generates around £50m in turnover and was recently acquired by Bilfinger, a global industrial engineering group. I was brought in to maintain and improve the Bilfinger IntelliGuard application while introducing contemporary software development practices.
+Bilfinger nZero (Orbital Gas Systems) designs, manufactures and maintains gas metering, telemetry and control systems for biomethane sites. I was brought in to modernise the Bilfinger IntelliGuard Industrial IoT (IIoT) platform and introduce secure, contemporary software development practices.
 
 #### Achievements
 
-- Worked directly with end users and non-technical stakeholders to gather requirements, refine feature requests and translate operational needs into actionable development work.
-- Modernised the development workflow by containerising legacy applications, introducing Gitflow branching strategy and implementing a full CI/CD pipeline using GitHub Actions.
-- Delivered full-stack improvements across the Bilfinger IntelliGuard IIoT dashboard, including backend ingestion pipelines (AWS IoT → MySQL via Python) and frontend dashboard enhancements.
-- Introduced documentation-as-code practices to standardise internal knowledge, deployment steps and operational runbooks.
-- Integrated static analysis and secret-scanning tools into dev containers and CI to improve code quality and security posture.
+- Led the architectural modernisation of the Bilfinger IntelliGuard IIoT platform from a single-instance LAMP stack on AWS EC2 and a standalone Python MQTT ingestion script towards a Dockerised, cloud-native architecture.
+- Incrementally migrated the legacy PHP/MySQL application to Laravel REST APIs and a React/TypeScript frontend.
+- Introduced a CI/CD process for the platform, with a Gitflow branching strategy and GitHub Actions pipelines that build and deploy Docker images repeatably, with rollback to previous releases.
+- Designed and implemented the supporting DevSecOps infrastructure, with infrastructure as code (IaC) in Terraform, auditable deployments to Amazon ECS on AWS Fargate via Amazon ECR, and centralised secrets management in AWS Secrets Manager.
+- Integrated automated security and code quality checks into CI/CD using OX Security and GitGuardian secret scanning.
+- Established ISO/IEC 27001-aligned software development governance, defining secure software development lifecycle (SDLC) policies, engineering procedures and release management controls within the organisation's existing information security framework.
 - Created AWS CloudWatch dashboards and SNS-integrated alarms for key metrics and health checks, reducing incident response times from days to hours.
 
 #### Tools
 
-AWS, Python, PHP, MySQL, Docker, GitHub Actions, ClickUp, Gitflow, CloudWatch, SNS, AWS IoT
+AWS (ECS Fargate, ECR, EC2, Secrets Manager, CloudWatch, SNS, IoT), Terraform, GitHub Actions, Git, Gitflow, OX Security, GitGuardian, Docker, PHP, Laravel, React, TypeScript, MySQL, Python, MQTT
 
 ### Developer | September 2023 – September 2025
 
@@ -128,6 +129,24 @@ Beautiful Canoe is a software cooperative delivering bespoke systems for academi
 
 PHP, MongoDB, JavaScript, Git, Linux
 
+## Projects
+
+### SI_Card_Bot | June 2023 – Present
+
+**[github.com/thirdratecyberpunk/SI_Card_Bot](https://github.com/thirdratecyberpunk/SI_Card_Bot)**
+
+Contributed to, then forked and became primary maintainer of, a Discord bot for Spirit Island utilities used in several Discord servers.
+
+**Tools:** Node.js, Express.js, JavaScript, TypeScript, Docker, CI/CD, GitHub, AWS
+
+### Fishing for Kingfishers | May 2022 – Present
+
+**[fishingforkingfishers.com](https://www.fishingforkingfishers.com/)**
+
+A personal bird photography blog generated with Hugo and hosted on AWS Amplify, with the domain managed in Amazon Route 53.
+
+**Tools:** Hugo, AWS Amplify, Amazon Route 53
+
 ## Education
 
 ### PhD Researcher (Incomplete) | 2019 – 2021, 2022 – 2023
@@ -146,31 +165,12 @@ PHP, MongoDB, JavaScript, Git, Linux
 - Final year project involved researching linguistic style transfer, utilising Keras to train an encoder-decoder architecture neural network capable of rewriting a given text in the style of Chaucer.
 - Involved in several extracurricular activities, such as BrumHack, AstonHack and HackTheMidlands.
 
-### A/AS Levels | 2013 – 2015
+### A Levels and GCSEs | 2008 – 2015
 
 **Chase Terrace Technology College**
 
-A Level English Language and Literature (A\*), A Level Computer Science (C), A Level Product Design (C), AS Level Mathematics (C)
-
-### GCSEs / DiDA | 2008 – 2013
-
-**Chase Terrace Technology College**
-
-9 GCSEs from A\* to C, including English Language (A\*), English Literature (A\*) and Mathematics (A), and 1 DiDA in ICT (B, B, B, B)
-
-<div class="columns">
-<div class="column">
+A Levels including Computer Science and English Language and Literature (A\*); 9 GCSEs (A\*–C) including English Language (A\*), English Literature (A\*) and Mathematics (A).
 
 ## Hobbies
 
-My hobbies include: reading, playing board games and [amateur bird photography at my blog Fishing for Kingfishers](https://www.fishingforkingfishers.com/).
-
-</div>
-<div class="column">
-
-## References
-
-Available on request
-
-</div>
-</div>
+Reading, board games and bird photography (see Projects).

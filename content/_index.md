@@ -2,4 +2,4 @@
 title: Lewis Blackburn
 ---
 
-Full-stack developer with over 5 years of industry experience, focused on backend systems, observability, and modernising legacy applications. Based in the Midlands, UK.
+Full-stack and DevOps engineer with 6+ years' experience modernising legacy applications: containerised, cloud-native platforms on AWS with automated CI/CD. Based in the Midlands, UK.

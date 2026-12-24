@@ -10,15 +10,15 @@
 
 [[groups]]
   name = "Frameworks"
-  items = ["React", "Vue", "Node.js", "Jest"]
+  items = ["React", "Vue", "Laravel", "Node.js", "Express.js", "Jest"]
 
 [[groups]]
   name = "AWS"
-  items = ["Lambda", "API Gateway", "SAM", "SNS", "CloudWatch", "AWS IoT", "Amplify"]
+  items = ["ECS Fargate", "ECR", "Lambda", "API Gateway", "SAM", "Secrets Manager", "CloudWatch", "SNS", "AWS IoT", "Amplify", "Route 53"]
 
 [[groups]]
   name = "CI/CD & DevOps"
-  items = ["GitHub Actions", "Bitbucket Pipelines", "Docker", "Git", "Gitflow", "Static analysis & secret scanning"]
+  items = ["GitHub Actions", "Terraform", "Docker", "Bitbucket Pipelines", "Git", "Gitflow", "Static analysis & secret scanning"]
 
 [[groups]]
   name = "Databases"

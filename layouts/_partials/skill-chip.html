@@ -1,0 +1,4 @@
+{{- /* One skill as a chip. Context: the skill name. Links to the matching tag
+       page (e.g. "Node.js" → /tags/node.js/) when one exists. */ -}}
+{{- $tag := site.GetPage (printf "/tags/%s" (urlize (lower .))) -}}
+<li>{{ with $tag }}<a href="{{ .RelPermalink }}" title="Posts and projects tagged {{ .LinkTitle }}">{{ end }}{{ . }}{{ with $tag }}</a>{{ end }}</li>

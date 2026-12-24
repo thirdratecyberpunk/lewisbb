@@ -10,8 +10,7 @@
       <dd>
         <ul class="skill-list">
           {{- range .items }}
-            {{- $tag := site.GetPage (printf "/tags/%s" (urlize (lower .))) }}
-          <li>{{ with $tag }}<a href="{{ .RelPermalink }}" title="Posts and projects tagged {{ .LinkTitle }}">{{ end }}{{ . }}{{ with $tag }}</a>{{ end }}</li>
+          {{ partial "skill-chip.html" . }}
           {{- end }}
         </ul>
       </dd>
