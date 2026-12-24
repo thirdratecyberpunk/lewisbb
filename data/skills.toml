@@ -1,0 +1,25 @@
+# Skills and tooling shown on the home page: the current, primary stack.
+# Curated by hand rather than generated from the CV, whose Tools lines record
+# everything used in each role (including older tools not worth highlighting).
+# A skill links to its tag page automatically when a post or project uses a
+# matching tag (e.g. "Docker" → /tags/docker/).
+
+[[groups]]
+  name = "Languages"
+  items = ["JavaScript", "TypeScript", "PHP", "Python", "SQL"]
+
+[[groups]]
+  name = "Frameworks"
+  items = ["React", "Vue", "Node.js", "Jest"]
+
+[[groups]]
+  name = "AWS"
+  items = ["Lambda", "API Gateway", "SAM", "SNS", "CloudWatch", "AWS IoT", "Amplify"]
+
+[[groups]]
+  name = "CI/CD & DevOps"
+  items = ["GitHub Actions", "Bitbucket Pipelines", "Docker", "Git", "Gitflow", "Static analysis & secret scanning"]
+
+[[groups]]
+  name = "Databases"
+  items = ["MySQL", "PostgreSQL", "MongoDB", "Elasticsearch"]

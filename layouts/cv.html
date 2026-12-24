@@ -1,0 +1,13 @@
+{{ define "main" }}
+<p class="cv-downloads">
+  Download: <a href="{{ "cv.pdf" | relURL }}">PDF</a> · <a href="{{ "cv.docx" | relURL }}">Word</a>
+</p>
+<article class="cv">
+  <header class="cv-header">
+    <h1>{{ .Params.name }}</h1>
+    <p class="role">{{ .Params.role }}</p>
+    <p class="location">{{ .Params.location }}</p>
+  </header>
+  {{ .Content }}
+</article>
+{{ end }}

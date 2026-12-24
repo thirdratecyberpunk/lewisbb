@@ -1,0 +1,48 @@
+# Local default, so `hugo server` serves at http://localhost:1313/.
+# The live URL is passed with --baseURL at build time (see .github/workflows/deploy.yml).
+baseURL = "/"
+locale = "en-GB"
+title = "Lewis Blackburn"
+enableRobotsTXT = true
+titleCaseStyle = "none"  # show tags as written (e.g. "javascript", not "Javascript")
+
+[params]
+  description = "Lewis Blackburn – software developer. Blog, projects and CV."
+  author = "Lewis Blackburn"
+  github = "https://github.com/thirdratecyberpunk"
+  tagline = "Software developer"
+  sidebarItems = 8  # pages listed under each section in the sidebar
+
+# Sidebar menu. Section entries (Posts, Projects) are hidden until the section
+# has a published page, and list their pages underneath when they do.
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "Posts"
+    pageRef = "/posts"
+    weight = 20
+  [[menus.main]]
+    name = "Projects"
+    pageRef = "/projects"
+    weight = 30
+  [[menus.main]]
+    name = "CV"
+    pageRef = "/cv"
+    weight = 40
+
+[taxonomies]
+  tag = "tags"
+
+[markup.goldmark.renderer]
+  # Allows the plain HTML <div> wrappers used for the CV's two-column footer.
+  unsafe = true
+
+[markup.highlight]
+  style = "github"
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html", "rss"]

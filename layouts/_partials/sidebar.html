@@ -1,0 +1,48 @@
+{{- /*
+  Site navigation, built from [menus.main] in hugo.toml.
+  - A section entry (Posts, Projects) only shows once it has published pages,
+    and lists its most recent pages underneath.
+  - The entry for the current page, or the section it's in, is highlighted.
+*/ -}}
+{{- $current := . -}}
+<aside class="sidebar">
+  <a class="brand" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+  <p class="tagline">{{ site.Params.tagline }}</p>
+
+  <nav aria-label="Main">
+    <ul class="menu">
+    {{- range $entry := site.Menus.main }}
+      {{- $page := .Page -}}
+      {{- $isSection := and $page (eq $page.Kind "section") -}}
+      {{- if or (not $isSection) $page.RegularPages }}
+        {{- $active := false -}}
+        {{- with $page -}}
+          {{- if .IsHome -}}
+            {{- $active = $current.IsHome -}}
+          {{- else -}}
+            {{- $active = or (eq $current .) ($current.IsDescendant .) -}}
+          {{- end -}}
+        {{- end }}
+      <li{{ if $active }} class="active"{{ end }}>
+        <a href="{{ with $page }}{{ .RelPermalink }}{{ else }}{{ $entry.URL }}{{ end }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{- if $isSection }}
+        <ul class="submenu">
+          {{- range first (site.Params.sidebarItems | default 8) $page.RegularPages }}
+          <li{{ if eq $current . }} class="active"{{ end }}><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+          {{- end }}
+          {{- if gt (len $page.RegularPages) (site.Params.sidebarItems | default 8) }}
+          <li class="more"><a href="{{ $page.RelPermalink }}">All {{ lower $page.Title }} →</a></li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </li>
+      {{- end }}
+    {{- end }}
+    </ul>
+  </nav>
+
+  <ul class="sidebar-links">
+    <li><a href="{{ site.Params.github }}">GitHub</a></li>
+    {{ with site.Home.OutputFormats.Get "rss" }}<li><a href="{{ .RelPermalink }}">RSS</a></li>{{ end }}
+  </ul>
+</aside>

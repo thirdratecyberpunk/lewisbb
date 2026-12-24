@@ -1,0 +1,22 @@
+{{- /* Skills from data/skills.toml. Skills with a matching tag link to it. */ -}}
+{{- with hugo.Data.skills.groups }}
+<section class="skills">
+  <h2>Skills &amp; tools</h2>
+  <p class="skills-note">Filled-in skills link to the projects and posts that use them.</p>
+  <dl class="skill-groups">
+    {{- range . }}
+    <div class="skill-group">
+      <dt>{{ .name }}</dt>
+      <dd>
+        <ul class="skill-list">
+          {{- range .items }}
+            {{- $tag := site.GetPage (printf "/tags/%s" (urlize (lower .))) }}
+          <li>{{ with $tag }}<a href="{{ .RelPermalink }}" title="Posts and projects tagged {{ .LinkTitle }}">{{ end }}{{ . }}{{ with $tag }}</a>{{ end }}</li>
+          {{- end }}
+        </ul>
+      </dd>
+    </div>
+    {{- end }}
+  </dl>
+</section>
+{{- end }}
