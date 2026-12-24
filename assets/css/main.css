@@ -6,7 +6,31 @@
   --paper: #fff;
   --muted: #555;
   --rule: #ddd;
+  --code-bg: #f3f3f3;
   --measure: 46rem;
+  color-scheme: light;
+}
+
+/* Dark mode: the same monochrome design with ink and paper swapped, so the
+   black boxes become light boxes on a dark page. Set by the script in head.html. */
+[data-theme="dark"] {
+  --ink: #e6e6e6;
+  --paper: #121212;
+  --muted: #a0a0a0;
+  --rule: #333;
+  --code-bg: #1e1e1e;
+  color-scheme: dark;
+}
+
+/* Printing is always light. */
+@media print {
+  :root, [data-theme="dark"] {
+    --ink: #000;
+    --paper: #fff;
+    --muted: #555;
+    --rule: #ddd;
+    color-scheme: light;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -150,7 +174,7 @@ a:hover { text-decoration-thickness: 2px; }
 .prose blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid var(--ink); color: var(--muted); }
 
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
-:not(pre) > code { background: #f3f3f3; padding: 0.1em 0.3em; }
+:not(pre) > code { background: var(--code-bg); padding: 0.1em 0.3em; }
 pre { padding: 1rem; overflow-x: auto; border: 1px solid var(--rule); line-height: 1.4; }
 .project-links { display: flex; gap: 1.25rem; font-weight: 700; margin-top: -0.5rem; }
 
@@ -169,3 +193,28 @@ pre { padding: 1rem; overflow-x: auto; border: 1px solid var(--rule); line-heigh
 .skills-note { color: var(--muted); font-size: 0.875rem; margin: -0.25rem 0 0.75rem; }
 .page-skills { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.75rem; margin: 0 0 1.25rem; }
 .page-skills-label { font-weight: 700; font-size: 0.9rem; }
+
+/* Theme toggle (sidebar) */
+.theme-toggle {
+  align-self: flex-start;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--ink);
+  padding: 0.2em 0.6em;
+  cursor: pointer;
+}
+.theme-toggle:hover { background: var(--ink); color: var(--paper); }
+.theme-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (min-width: 900px) {
+  .theme-toggle { margin-top: auto; }
+  .theme-toggle + .sidebar-links { margin-top: 0; }
+}
+@media (max-width: 899px) {
+  .theme-toggle { margin-left: auto; }
+}
+.skill-list .sep { display: none; }

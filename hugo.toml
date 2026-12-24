@@ -41,7 +41,8 @@ titleCaseStyle = "none"  # show tags as written (e.g. "javascript", not "Javascr
   unsafe = true
 
 [markup.highlight]
-  style = "github"
+  # Colours come from assets/css/syntax.css (light and dark), not inline styles.
+  noClasses = false
 
 [outputs]
   home = ["html", "rss"]

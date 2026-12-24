@@ -11,7 +11,7 @@ Personal site: blog, projects and CV. Built with [Hugo](https://gohugo.io/) and 
 | `content/projects/` | Portfolio projects |
 | `data/skills.toml` | The Skills & tools list on the home page. A skill links to its tag page when a post or project has a matching tag |
 | `layouts/` | Templates. `_partials/sidebar.html` is the site menu; `_markup/render-heading.html` turns `### Role \| Date` into the CV's role-and-date line |
-| `assets/css/` | `main.css` for the whole site, `cv.css` for the CV page (screen and print) |
+| `assets/css/` | `main.css` for the whole site (light and dark colours are the variables at the top), `cv.css` for the CV page (screen and print), `syntax.css` for code highlighting |
 | `scripts/build-cv.sh` | Makes `cv.pdf` (headless Chrome prints `/cv/`) and `cv.docx` (pandoc) |
 
 ## Writing
@@ -35,6 +35,10 @@ content/projects/my-project/
 ├── index.md        # hugo new content projects/my-project/index.md
 └── screenshot.png  # used in index.md as ![Screenshot](screenshot.png)
 ```
+
+### Dark mode
+
+The sidebar's toggle switches between light and dark and remembers the choice in the browser; until then the site follows the system setting. Printing (and so `cv.pdf`) is always light.
 
 ### Sidebar menu
 

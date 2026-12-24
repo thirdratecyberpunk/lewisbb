@@ -41,8 +41,42 @@
     </ul>
   </nav>
 
+  <button class="theme-toggle" type="button" hidden>Dark mode</button>
+
   <ul class="sidebar-links">
     <li><a href="{{ site.Params.github }}">GitHub</a></li>
     {{ with site.Home.OutputFormats.Get "rss" }}<li><a href="{{ .RelPermalink }}">RSS</a></li>{{ end }}
   </ul>
 </aside>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var button = document.querySelector(".theme-toggle");
+    var system = window.matchMedia("(prefers-color-scheme: dark)");
+    function show() {
+      var dark = root.dataset.theme === "dark";
+      button.textContent = dark ? "Light mode" : "Dark mode";
+      button.setAttribute("aria-pressed", dark ? "true" : "false");
+    }
+    function saved() {
+      try { return localStorage.getItem("theme"); } catch (e) { return null; }
+    }
+    button.addEventListener("click", function () {
+      var next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      // Only remember a choice that differs from the system setting. Toggling
+      // back to match it clears the choice, so the site follows the system again.
+      try {
+        if (next === (system.matches ? "dark" : "light")) localStorage.removeItem("theme");
+        else localStorage.setItem("theme", next);
+      } catch (e) {}
+      show();
+    });
+    // Follow the system setting (including live changes) unless a choice is saved.
+    system.addEventListener("change", function (e) {
+      if (!saved()) { root.dataset.theme = e.matches ? "dark" : "light"; show(); }
+    });
+    button.hidden = false;
+    show();
+  })();
+</script>

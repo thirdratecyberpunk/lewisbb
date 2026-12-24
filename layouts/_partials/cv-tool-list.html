@@ -1,0 +1,4 @@
+{{- /* A CV Tools line as skill chips. Context: a slice of skill names. */ -}}
+<ul class="skill-list cv-tools">
+  {{- range . }}{{ with strings.TrimSpace . }}{{ partial "skill-chip.html" . }}{{ end }}{{ end -}}
+</ul>
